@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<hover_point_planning>
+  <strategy>basic</strategy>
+  <clustering_config>
+    <enabled>true</enabled>
+    <cluster_threshold_multiplier>1.5</cluster_threshold_multiplier>
+    <max_cluster_size>10</max_cluster_size>
+    <min_cluster_size>1</min_cluster_size>
+    <seed_selection_strategy>optimal</seed_selection_strategy>
+    <hover_point_generation>
+      <candidate_strategies>ue_positions, geometric_center, circle_intersections</candidate_strategies>
+      <grid_search_enabled>true</grid_search_enabled>
+      <grid_step_size>5</grid_step_size>
+      <search_radius_multiplier>0.8</search_radius_multiplier>
+    </hover_point_generation>
+  </clustering_config>
+  <visit_order_config>
+    <enabled>true</enabled>
+    <algorithm>auto</algorithm>
+    <small_problem_threshold>8</small_problem_threshold>
+    <optimization_timeout>30</optimization_timeout>
+    <improvement_threshold>0.01</improvement_threshold>
+  </visit_order_config>
+  <position_optimization_config>
+    <enabled>false</enabled>
+    <optimizer_type>end_to_end</optimizer_type>
+    <max_iterations>100</max_iterations>
+    <timeout_seconds>30</timeout_seconds>
+    <parallel_processes>4</parallel_processes>
+    <objective_weights>
+      <efficiency>0.4</efficiency>
+      <distance>0.3</distance>
+      <coverage>0.2</coverage>
+      <constraint_penalty>0.1</constraint_penalty>
+    </objective_weights>
+  </position_optimization_config>
+  <system_config>
+    <enable_logging>true</enable_logging>
+    <log_level>INFO</log_level>
+    <enable_performance_monitoring>true</enable_performance_monitoring>
+    <enable_result_comparison>false</enable_result_comparison>
+    <fallback_on_error>true</fallback_on_error>
+  </system_config>
+</hover_point_planning>
